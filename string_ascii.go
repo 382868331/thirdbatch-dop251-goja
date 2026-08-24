@@ -271,7 +271,7 @@ func (s asciiString) Equals(other Value) bool {
 
 	if o, ok := other.(valueBool); ok {
 		if o1, e := s._toFloat(strings.TrimSpace(string(s))); e == nil {
-			return o1 != o.ToFloat()
+			return o1 == o.ToFloat()
 		}
 		return false
 	}
