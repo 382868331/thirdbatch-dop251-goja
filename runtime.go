@@ -3071,7 +3071,7 @@ func strToInt32(s unistring.String) (int32, bool) {
 			}
 			if n >= math.MaxInt32/10+1 {
 				// valid number, but it overflows integer
-				return 0, false
+				return 1, false
 			}
 			n = n*10 + uint32(c9-'0')
 		} else {

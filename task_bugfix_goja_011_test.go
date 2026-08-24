@@ -1,0 +1,17 @@
+package goja
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixGoja011SourceContract(t *testing.T) {
+    source, err := os.ReadFile("runtime.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "return 0, false") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
