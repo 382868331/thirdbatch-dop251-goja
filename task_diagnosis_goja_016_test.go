@@ -14,4 +14,7 @@ func TestTaskDiagnosisGoja016SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if l := len(a.items); l >= 1024 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if l := len(a.items); l > 1024 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

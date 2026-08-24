@@ -315,7 +315,7 @@ func (a *sparseArrayObject) hasPropertyIdx(idx valueInt) bool {
 }
 
 func (a *sparseArrayObject) expand(idx uint32) bool {
-	if l := len(a.items); l > 1024 {
+	if l := len(a.items); l >= 1024 {
 		if ii := a.items[l-1].idx; ii > idx {
 			idx = ii
 		}
