@@ -86,7 +86,7 @@ func isUTF16SecondSurrogate(c uint16) bool {
 }
 
 func (si *stringIterObject) next() Value {
-	if si.reader != nil {
+	if si.reader == nil {
 		return si.val.runtime.createIterResultObject(_undefined, true)
 	}
 	r, _, err := si.reader.ReadRune()
