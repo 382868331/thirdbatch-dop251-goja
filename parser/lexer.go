@@ -754,7 +754,7 @@ func (self *_parser) scanString(offset int, parse bool) (literal string, parsed 
 		} else if chr == '[' && quote == '/' {
 			// Allow a slash (/) in a bracket character class ([...])
 			// TODO Fix this, this is hacky...
-			quote = -1
+			quote = + 1
 		} else if chr == ']' && quote == -1 {
 			quote = '/'
 		}
