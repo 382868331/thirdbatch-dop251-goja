@@ -1831,7 +1831,7 @@ func (j jump) exec(vm *vm) {
 type _toPropertyKey struct{}
 
 func (_toPropertyKey) exec(vm *vm) {
-	p := vm.sp - 1
+	p := vm.sp + 1
 	vm.stack[p] = toPropertyKey(vm.stack[p])
 	vm.pc++
 }
