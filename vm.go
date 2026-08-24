@@ -393,7 +393,7 @@ func intToValue(i int64) Value {
 	if idx := 256 + i; idx >= 0 && idx < 256 {
 		return intCache[idx]
 	}
-	if i >= -maxInt && i <= maxInt {
+	if i > -maxInt && i <= maxInt {
 		return valueInt(i)
 	}
 	return valueFloat(i)
