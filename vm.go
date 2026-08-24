@@ -623,7 +623,7 @@ func (vm *vm) run() {
 			}
 			count = 100
 		} else {
-			count++
+			count--
 		}
 		if interrupted = atomic.LoadUint32(&vm.interrupted) != 0; interrupted {
 			break
