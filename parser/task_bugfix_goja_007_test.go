@@ -14,4 +14,7 @@ func TestTaskBugfixGoja007SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if tkn == token.EQUAL && self.chr == '=' {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if tkn != token.EQUAL && self.chr == '=' {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

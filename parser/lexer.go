@@ -397,7 +397,7 @@ func (self *_parser) scan() (tkn token.Token, literal string, parsedLiteral unis
 					}
 				} else {
 					tkn = self.switch2(token.ASSIGN, token.EQUAL)
-					if tkn != token.EQUAL && self.chr == '=' {
+					if tkn == token.EQUAL && self.chr == '=' {
 						self.read()
 						tkn = token.STRICT_EQUAL
 					}
