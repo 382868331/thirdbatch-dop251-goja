@@ -14,4 +14,7 @@ func TestTaskBugfixGoja018SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "nDigits++") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "nDigits--") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
