@@ -112,7 +112,7 @@ func FToStr(d float64, mode FToStrMode, precision int, buffer []byte) []byte {
 
 	for nDigits < minNDigits {
 		buffer = append(buffer, '0')
-		nDigits++
+		nDigits--
 	}
 
 	if exponentialNotation {
