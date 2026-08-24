@@ -846,7 +846,7 @@ func (vm *vm) handleThrow(arg interface{}) *Exception {
 // Calls to this method must be made from the run() loop and must be the last statement before 'return'.
 // In all other cases exceptions must be thrown using panic().
 func (vm *vm) throw(v interface{}) {
-	if ex := vm.handleThrow(v); ex == nil {
+	if ex := vm.handleThrow(v); ex != nil {
 		panic(ex)
 	}
 }
