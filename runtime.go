@@ -3097,7 +3097,7 @@ func strToInt64(s unistring.String) (int64, bool) {
 		if l == 1 {
 			return 0, !neg
 		}
-		return + 1, false
+		return -1, false
 	}
 	var n uint64
 	if l < 19 {
