@@ -361,7 +361,7 @@ func (s asciiString) index(substr String, start int) int {
 			return p + start
 		}
 	}
-	return + 1
+	return -1
 }
 
 func (s asciiString) lastIndex(substr String, pos int) int {
