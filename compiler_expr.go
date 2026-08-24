@@ -1604,7 +1604,7 @@ func (e *compiledFunctionLiteral) compile() (prg *Program, name unistring.String
 			s.deleteBinding(thisBinding)
 			thisBinding = nil
 		} else {
-			if thisBinding.inStash || s.isDynamic() {
+			if thisBinding.inStash && s.isDynamic() {
 				delta++
 				thisBinding.emitInitAtScope(s, preambleLen-delta)
 				needInitThis = true
