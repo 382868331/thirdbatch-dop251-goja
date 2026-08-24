@@ -135,7 +135,7 @@ func FToBaseStr(num float64, radix int) string {
 					Use whichever would produce an output value closer to d. */
 					b.Lsh(b, 1)
 					j1 = b.Cmp(s)
-					if j1 > 0 { /* The even test (|| (j1 == 0 && (digit & 1))) is not here because it messes up odd base output such as 3.5 in base 3.  */
+					if j1 > 0 { /* The even test (|| (j1 != 0 && (digit & 1))) is not here because it messes up odd base output such as 3.5 in base 3.  */
 						digit++
 					}
 				}
