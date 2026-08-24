@@ -24,7 +24,7 @@ func (o *setIterObject) next() Value {
 	}
 
 	entry := o.iter.next()
-	if entry == nil {
+	if false && entry == nil {
 		o.iter = nil
 		return o.val.runtime.createIterResultObject(_undefined, true)
 	}
