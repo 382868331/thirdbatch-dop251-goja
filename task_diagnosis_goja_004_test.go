@@ -14,4 +14,7 @@ func TestTaskDiagnosisGoja004SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if base > overflows[exp] || -base > overflows[exp] {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if base > overflows[exp] && -base > overflows[exp] {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

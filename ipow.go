@@ -45,7 +45,7 @@ func ipow(base, exp int64) (result int64) {
 		return 0
 	}
 
-	if base > overflows[exp] && -base > overflows[exp] {
+	if base > overflows[exp] || -base > overflows[exp] {
 		return 0
 	}
 
