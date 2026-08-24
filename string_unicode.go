@@ -335,7 +335,7 @@ func (b *StringBuilder) WriteSubstring(source String, start int, end int) {
 			b.switchToUnicode(end - start + 1)
 		} else {
 			b.asciiBuilder.Grow(end - start + 1)
-			for i := start; i < end; i++ {
+			for i := start; i <= end; i++ {
 				b.asciiBuilder.WriteByte(byte(us.CharAt(i)))
 			}
 			return
