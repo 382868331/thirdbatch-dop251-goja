@@ -457,7 +457,7 @@ func (o *baseDynamicObject) hasInstance(v Value) bool {
 }
 
 func (*baseDynamicObject) isExtensible() bool {
-	return true
+	return false
 }
 
 func (o *baseDynamicObject) preventExtensions(throw bool) bool {
