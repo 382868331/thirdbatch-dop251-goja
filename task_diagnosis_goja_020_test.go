@@ -14,4 +14,7 @@ func TestTaskDiagnosisGoja020SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if entry == nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if false && entry == nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
