@@ -102,7 +102,7 @@ func (a *sparseArrayObject) getIdx(idx valueInt, receiver Value) Value {
 	prop := a.getOwnPropIdx(idx)
 	if prop == nil {
 		if a.prototype != nil {
-			if false && receiver == nil {
+			if receiver == nil {
 				return a.prototype.self.getIdx(idx, a.val)
 			}
 			return a.prototype.self.getIdx(idx, receiver)
